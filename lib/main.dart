@@ -1,62 +1,92 @@
-import 'package:flutter/material.dart'; // Import ไลบรารี Material ของ Flutter
- 
+import 'package:flutter/material.dart';
+
 void main() {
-  // จุดเริ่มต้นของแอป Flutter
-  runApp(const MyApp()); // บอก Flutter ว่าวิดเจ็ตใดคือรากฐานของแอป
+  runApp(const MyApp()); // บอกให้ Flutter รันวิดเจ็ต MyApp ของเรา
 }
- 
-// MyApp โดยทั่วไปคือวิดเจ็ตรากฐานของแอปพลิเคชันของคุณ
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key}); // Constructor
- 
+
   @override
   Widget build(BuildContext context) {
-    // เมธอด build() ส่งคืนโครงสร้างต้นไม้วิดเจ็ตสำหรับวิดเจ็ตนี้
-    return MaterialApp(
-      title: 'My Awesome App',
-      debugShowCheckedModeBanner: false, // ซ่อนแบนเนอร์ debug
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
-        useMaterial3: true, // ใช้ Material Design เวอร์ชันล่าสุด
-      ),
-      home: const MyHomePage(), // วิดเจ็ตหน้าจอหลักของคุณ
+    return const MaterialApp(
+      // ใช้ const หาก home เป็น const
+      debugShowCheckedModeBanner: false, // ทางเลือก: ซ่อน debug banner
+      home: MyHomePage(), // ใช้ const หาก MyHomePage สามารถเป็น const ได้
     );
   }
 }
- 
+
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
- 
+
   @override
   Widget build(BuildContext context) {
+    // หมายเหตุ: Scaffold อาจจะไม่ใช่ const หาก body/children ของมันไม่ใช่ const ทั้งหมด
     return Scaffold(
-      // ให้โครงสร้างแอปพื้นฐาน
       appBar: AppBar(
-        title: const Text('Home Page'),
-        backgroundColor: Colors.lightGreen, // ปรับแต่งสี AppBar
-      ),
-      body: Center(
-        // พื้นที่เนื้อหาหลัก
-        child: Container(
-          padding: EdgeInsets.all(10),
-          width: 300,
-          height: 150,
-          decoration: BoxDecoration(
-            color: Colors.pink,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Center(
-            child: Image.asset('assets/image/Dog.jpg'),
+        title: Align(
+          alignment: Alignment.center,
+          child: Text(
+            'RESUME',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: const Color.fromARGB(255, 255, 255, 255),
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
+        backgroundColor: const Color.fromARGB(255,244,143,177,), // ทางเลือก: ตั้งค่าสี
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // การกระทำที่จะทำเมื่อกดปุ่ม
-          // ignore: avoid_print
-          print('FAB Pressed!');
-        },
-        child: const Icon(Icons.add), // ไอคอนสำหรับปุ่ม
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 40), // ขยับภาพขึ้น
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment:
+                CrossAxisAlignment.center, // จัดให้อยู่กลางแนวนอน
+            children: [
+              Image.asset(
+                'assets/image/Me.jpg',
+                width: 200,
+                height: 200,
+                fit: BoxFit.cover,
+              ),
+              const SizedBox(height: 20), // เว้นระยะห่าง
+
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  width: 400,
+                  decoration: BoxDecoration(
+                    color: Colors.pink[200],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Text(
+                    'ชื่อ: นางสาวพรรณปพร  ยอดสนิท\n'
+                    'ภูมิลำเนา: จังหวัดอุทัยธานี\n'
+                    'งานอดิเรก: เล่นเกม อ่านนิยาย\n'
+                    'ประวัติการศึกษา:\n'
+                    '       ระดับประฐมศึกษา: โรงเรียนบ้านสมอทอง\n'
+                    '        ปีที่จบ: 2559\n'
+                    '       ระดับมัธยมต้น: โรงเรียนห้วยคตพิทยาคม\n'
+                    '         ปีที่จบ: 2562\n'
+                    '       ระดับมัธยมปลาย: โรงเรียนห้วยคตพิทยาคม\n'
+                    '          ปีที่จบ: 2565\n',
+                    overflow: TextOverflow.visible,
+                    textAlign: TextAlign.left,
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
